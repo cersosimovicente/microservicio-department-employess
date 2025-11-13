@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  mysql-employee:
+    image: mysql:8.0
+    container_name: mysql-employee
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: employee_db
+      MYSQL_USER: sa
+      MYSQL_PASSWORD: 1234
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_employee_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  mysql-department:
+    image: mysql:8.0
+    container_name: mysql-department
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: department_db
+      MYSQL_USER: sa
+      MYSQL_PASSWORD: 1234
+    ports:
+      - "3307:3306"  # distinto puerto externo
+    volumes:
+      - mysql_department_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+volumes:
+  mysql_employee_data:
+  mysql_department_data:

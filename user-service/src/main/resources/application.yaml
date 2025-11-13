@@ -1,0 +1,36 @@
+#server:
+#  port: 8081
+#spring:
+#  application:
+#    name: user-service
+#
+#  config:
+#    import: optional:configserver:http://localhost:8888
+
+spring:
+  sql:
+#    init:
+#      mode: always
+#      encoding: UTF-8
+#      data-locations: classpath:data.sql
+  cloud:
+    config:
+      enabled: false
+
+  application:
+    name: user-service
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3308/employee_db?useSSL=false&serverTimezone=UTC}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+
+server:
+  port: 8081
